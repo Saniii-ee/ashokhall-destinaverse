@@ -1,0 +1,580 @@
+         <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananta Kala Sangrahalaya - Digital Museum of Indian History</title>
+
+    <!-- Google Fonts Imports -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           COLOR PALETTE & GLOBAL STYLES (Dark Luxury Theme)
+           ========================================================================== */
+        :root {
+            --bg-color: #0b0c10;          /* Deep Obsidian Space */
+            --bg-surface: #12141a;        /* Warm Dark Slate */
+            --card-bg: rgba(26, 29, 38, 0.75); /* Glassmorphism Card Surface */
+            --accent-gold: #D4AF37;       /* Refined Metallic Gold */
+            --accent-gold-light: #F3E5AB; /* Parchment Gold Glow */
+            --accent-burgundy: #6B0F1A;   /* Royal Deep Burgundy */
+            --text-main: #E2E8F0;        /* Crisp Soft Light */
+            --text-muted: #94A3B8;      /* Atmospheric Gray */
+            --border-color: rgba(212, 175, 55, 0.2);
+            --border-hover: rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(107, 15, 26, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        /* ==========================================================================
+           HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            background: rgba(10, 11, 15, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 30px 5% 20px 5%;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            margin-bottom: 4px;
+        }
+
+        header .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--accent-gold-light);
+            padding: 10px 22px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #AA7C11 100%);
+            color: #000;
+            font-weight: 600;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           PAGE LAYOUT & SECTIONS
+           ========================================================================== */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold-light);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 30px;
+            font-size: 2.1rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-burgundy);
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 800px;
+        }
+
+        /* ==========================================================================
+           GRID & CARD STYLES
+           ========================================================================== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1f232e 0%, #111319 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .card-img-placeholder::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-burgundy), transparent);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(107, 15, 26, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--accent-gold-light);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           TIMELINE STYLES
+           ========================================================================== */
+        .timeline {
+            position: relative;
+            border-left: 2px solid var(--border-color);
+            margin: 30px 0 40px 15px;
+            padding-left: 25px;
+        }
+
+        .timeline-item {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-burgundy);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .timeline-year {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* ==========================================================================
+           CUSTOM LIST STYLES FOR MUSEUMS
+           ========================================================================== */
+        .museum-list {
+            list-style-type: none;
+        }
+
+        .museum-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .museum-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .museum-item strong {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-top: 60px;
+            background: rgba(8, 8, 8, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ananta Kala Sangrahalaya</h1>
+        <p class="subtitle">A Digital Journey Through India's Historical Elements</p>
+        <nav>
+            <button class="nav-btn active" onclick="openPage('home', event)">Home & Events</button>
+            <button class="nav-btn" onclick="openPage('kings', event)">Kings & Leaders</button>
+            <button class="nav-btn" onclick="openPage('artifacts', event)">Artifacts & Discoveries</button>
+            <button class="nav-btn" onclick="openPage('museums', event)">Museums & Culture</button>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 1: HOME & EVENTS -->
+        <section id="home" class="page-content active">
+            <h2>Important Historical Events & Major Invasions</h2>
+            <p class="section-desc">
+                India's history spans from the urban dawn of the Indus Valley Civilization (c. 2500 BCE) to the climax of British colonial rule.
+                Invasions and internal transformations shaped the culture, politics, and heritage of the subcontinent.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">c. 2500 BCE — Indus Valley Dawn</div>
+                    <p>Rise of modern urban planning, trade, and copper/bronze metallurgy in Harappa and Mohenjo-Daro.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">326 BCE — Invasion of Alexander the Great</div>
+                    <p>Marked direct contact between Greek civilization and northwestern Indian kingdoms along the Indus river region.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1001 CE & 1175 CE — Medieval Invasions</div>
+                    <p>Invasions led by Mahmud of Ghazni (1001 CE) and Muhammad of Ghor (1175 CE) introduced deep structural changes across Northern India.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1526 CE — Mughal Empire Founded</div>
+                    <p>Babur defeats Ibrahim Lodi at the First Battle of Panipat, establishing Mughal rule across the subcontinent.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1757 CE — Battle of Plassey</div>
+                    <p>The British East India Company defeats Siraj-ud-Daulah, initiating formal British colonial political dominion in India.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1857 CE — The First War of Independence</div>
+                    <p>A widespread uprising against East India Company rule, leading to direct governance by the British Crown.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: KINGS & LEADERS -->
+        <section id="kings" class="page-content">
+            <h2>Important Kings & Historical Figures</h2>
+            <p class="section-desc">Explore the visionaries, warrior kings, and leaders who sculpted the political and cultural landscapes of their eras.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-placeholder">[ King Ashoka / Emperor Sculpture ]</div>
+                    <div class="card-body">
+                        <span class="tag">Bihar / Mauryan Empire</span>
+                        <div class="card-title">Ashoka the Great (c. 273–232 BCE)</div>
+                        <p>Unified much of the subcontinent under the Mauryan Empire. Following the Kalinga War, he adopted Buddhism and promoted principles of non-violence through rock edicts.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Chhatrapati Shivaji Maharaj ]</div>
+                    <div class="card-body">
+                        <span class="tag">Maharashtra / Maratha Empire</span>
+                        <div class="card-title">Chhatrapati Shivaji Maharaj (1630–1680)</div>
+                        <p>Founded the Maratha Empire, pioneered guerrilla warfare tactics (Ganimi Kava), established a strong naval presence, and built a progressive civil administration.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ King Rajaraja Chola I ]</div>
+                    <div class="card-body">
+                        <span class="tag">Tamil Nadu / Chola Empire</span>
+                        <div class="card-title">Rajaraja Chola I (985–1014 CE)</div>
+                        <p>Expanded Chola naval power across Southeast Asia, built the grand Brihadisvara Temple in Thanjavur, and developed advanced administrative systems.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Emperor Krishnadevaraya ]</div>
+                    <div class="card-body">
+                        <span class="tag">Karnataka / Vijayanagara Empire</span>
+                        <div class="card-title">Krishnadevaraya (1509–1529 CE)</div>
+                        <p>Led the Vijayanagara Empire during its golden age of trade, literature, architecture, and defense of South Indian cultural heritage.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Lachit Borphukan ]</div>
+                    <div class="card-body">
+                        <span class="tag">Assam / Ahom Kingdom</span>
+                        <div class="card-title">Lachit Borphukan (1622–1671 CE)</div>
+                        <p>Legendary Ahom commander who successfully defended Assam against Mughal expansion in the naval Battle of Saraighat.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Mahatma Gandhi ]</div>
+                    <div class="card-body">
+                        <span class="tag">Gujarat / Freedom Movement</span>
+                        <div class="card-title">Mahatma Gandhi (1869–1948)</div>
+                        <p>Led India's non-violent freedom struggle against British colonial rule through Satyagraha, inspiring civil rights movements globally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ARTIFACTS & DISCOVERIES -->
+        <section id="artifacts" class="page-content">
+            <h2>Major Archaeological Discoveries & Artifacts</h2>
+            <p class="section-desc">Key physical discoveries showcasing ancient India's mastery over arts, science, metallurgy, and architecture.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-placeholder">[ The Dancing Girl Bronze ]</div>
+                    <div class="card-body">
+                        <span class="tag">Mohenjo-Daro (c. 2500 BCE)</span>
+                        <div class="card-title">The Dancing Girl</div>
+                        <p>A masterpiece of ancient metallurgy cast using the lost-wax method, showing sophisticated artistic expression from the Indus Valley.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Lion Capital of Ashoka ]</div>
+                    <div class="card-body">
+                        <span class="tag">Sarnath (c. 250 BCE)</span>
+                        <div class="card-title">Lion Capital of Ashoka</div>
+                        <p>Carved from polished sandstone, this iconic sculpture features four lions standing back-to-back and forms India's National Emblem.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Iron Pillar of Delhi ]</div>
+                    <div class="card-body">
+                        <span class="tag">Delhi (4th Century CE)</span>
+                        <div class="card-title">The Iron Pillar of Delhi</div>
+                        <p>Stood exposed to weather for over 1,600 years without rusting, serving as a testament to high metallurgical mastery in ancient India.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Keeladi Terracotta Pipes ]</div>
+                    <div class="card-body">
+                        <span class="tag">Tamil Nadu (c. 600 BCE)</span>
+                        <div class="card-title">Keeladi Excavations</div>
+                        <p>Recent Sangam-era excavations unearthed a 2,600-year-old terracotta water pipeline system and advanced craft debris.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Chola Nataraja Bronze ]</div>
+                    <div class="card-body">
+                        <span class="tag">Tamil Nadu (9th–13th Century)</span>
+                        <div class="card-title">Chola Bronzes (Nataraja)</div>
+                        <p>Exquisite metal statues depicting Shiva as Nataraja performing the cosmic dance of creation and destruction.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder">[ Indus Pashupati Seal ]</div>
+                    <div class="card-body">
+                        <span class="tag">Indus Valley (c. 2500 BCE)</span>
+                        <div class="card-title">Pashupati Seal</div>
+                        <p>A carved steatite seal depicting a seated yogic figure surrounded by animals, providing valuable insights into early religious beliefs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: MUSEUMS & CULTURE -->
+        <section id="museums" class="page-content">
+            <h2>Major Indian Museums & Cultural Movements</h2>
+
+            <div class="grid" style="grid-template-columns: 1fr;">
+                <div class="card" style="padding: 10px;">
+                    <div class="card-body">
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--accent-gold); margin-bottom: 20px; font-size: 1.5rem;">🏛️ Iconic Museum Timeline</h3>
+                        <ul class="museum-list">
+                            <li class="museum-item">
+                                <strong>1814 — Indian Museum, Kolkata:</strong>
+                                <p>Established by the Asiatic Society, it is the oldest and largest multipurpose museum in South Asia, holding ancient stupa galleries and Egyptian mummies.</p>
+                            </li>
+                            <li class="museum-item">
+                                <strong>1851 — Government Museum, Chennai:</strong>
+                                <p>The second-oldest museum in India, famous globally for its rare collection of Roman antiquities and South Indian bronzes.</p>
+                            </li>
+                            <li class="museum-item">
+                                <strong>1855 — Napier Museum, Thiruvananthapuram:</strong>
+                                <p>Built in Indo-Saracenic style, famous for its natural air-conditioning architectural design and rare bronze idols.</p>
+                            </li>
+                            <li class="museum-item">
+                                <strong>1922 — CSMVS, Mumbai:</strong>
+                                <p>Formerly known as the Prince of Wales Museum, housing thousands of miniature paintings, ancient weapons, and sculptures.</p>
+                            </li>
+                            <li class="museum-item">
+                                <strong>1949 — National Museum, New Delhi:</strong>
+                                <p>Established to centralize India's heritage post-independence, holding over 200,000 artifacts spanning 5,000 years.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--accent-burgundy);">
+                    <div class="card-body">
+                        <h3 style="font-family: 'Playfair Display', serif; color: var(--accent-gold); margin-bottom: 12px; font-size: 1.5rem;">📜 The Bhakti Cultural Movement</h3>
+                        <p>
+                            During medieval political upheavals, poet-saints like Tulsidas, Kabir, Mirabai, and Tukaram composed devotional poetry using regional languages (such as Awadhi, Braj, and Marathi) instead of formal Sanskrit.
+                        </p>
+                        <p style="margin-top: 12px;">
+                            This movement maintained societal harmony, preserved spiritual unity, and protected native cultural heritage during periods of foreign occupation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; Virasat Digital Museum Project | Designed for Class 9 History & Computer Science Evaluation</p>
+    </footer>
+
+    <script>
+        function openPage(pageId, evt) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Deactivate all navbar buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Highlight selected button
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
